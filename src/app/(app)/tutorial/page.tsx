@@ -8,6 +8,8 @@ import { automations, bookingPages, broadcasts, chatbots, contacts, emailSequenc
 import { requireWorkspace } from "@/lib/auth";
 import { Card, CardContent, PageHeader } from "@/components/ui/primitives";
 import { buttonVariants } from "@/components/ui/button";
+import { ListenButton } from "@/components/audio-guide";
+import { spokenText } from "@/lib/spoken-text";
 
 export const metadata = { title: "Tutorial" };
 
@@ -231,6 +233,12 @@ export default async function TutorialPage() {
                   <div>
                     <p className="text-xs font-medium text-muted-foreground">Lesson {i + 1}</p>
                     <h2 className="font-semibold leading-snug">{l.title}</h2>
+                    <ListenButton
+                      id={`lesson:${l.id}`}
+                      title={`Lesson ${i + 1}: ${l.title}`}
+                      lines={[l.title + ".", l.why, ...l.steps.map((s, k) => `Step ${k + 1}. ${spokenText(s)}`), ...(l.tip ? [`Tip: ${spokenText(l.tip)}`] : [])]}
+                      className="mt-2"
+                    />
                     {l.done !== undefined && (
                       <p className={`mt-1 flex items-center gap-1 text-xs ${l.done ? "text-success" : "text-muted-foreground"}`}>
                         {l.done ? <CheckCircle2 className="size-3.5" /> : <Circle className="size-3.5" />} {l.done ? "Done" : "Not done yet"}

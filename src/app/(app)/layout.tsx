@@ -5,6 +5,7 @@ import { conversations, notifications } from "@/db/schema";
 import { requireWorkspace } from "@/lib/auth";
 import { Sidebar } from "@/components/sidebar";
 import { Topbar } from "@/components/topbar";
+import { AudioGuideDock } from "@/components/audio-guide";
 
 export default async function AppLayout({ children }: LayoutProps<"/">) {
   const ctx = await requireWorkspace();
@@ -26,8 +27,9 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
             <Link href="/settings#demo" className="font-medium underline">Manage demo data</Link>
           </div>
         )}
-        <main className="mx-auto w-full max-w-7xl p-4 sm:p-6">{children}</main>
+        <main className="mx-auto w-full max-w-7xl p-4 pb-24 sm:p-6 sm:pb-24">{children}</main>
       </div>
+      <AudioGuideDock />
     </div>
   );
 }
